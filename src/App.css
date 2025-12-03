@@ -1,0 +1,55 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #fdf2ff 0%, #f4f4ff 40%, #fdfdfd 100%);
+  color: #1f2933;
+}
+
+/* Perfect center */
+.center-container {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;     /* center vertically */
+  justify-content: center; /* center horizontally */
+}
+
+/* Big cute button */
+.primary-button {
+  padding: 1rem 2.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f97373, #f973b8);
+  color: white;
+  box-shadow:
+    0 10px 30px rgba(249, 115, 129, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    filter 0.12s ease-out;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow:
+    0 14px 35px rgba(249, 115, 129, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.06);
+  filter: brightness(1.03);
+}
+
+.primary-button:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    0 4px 16px rgba(249, 115, 129, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.08);
+}
