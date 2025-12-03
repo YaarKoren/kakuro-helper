@@ -3,7 +3,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
@@ -11,19 +18,79 @@ body {
   color: #1f2933;
 }
 
-/* Perfect center */
-.center-container {
-  height: 100vh;
-  width: 100%;
+/* Layout */
+
+.app-root {
+  min-height: 100vh;
   display: flex;
-  align-items: center;     /* center vertically */
-  justify-content: center; /* center horizontally */
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 3.5rem;
+  position: relative;
 }
 
-/* Big cute button */
+.panel {
+  width: 100%;
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+  padding: 1.8rem 1.8rem 1.6rem;
+}
+
+/* Inputs */
+
+.inputs-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  outline: none;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.field input:focus {
+  border-color: #f973b8;
+  box-shadow: 0 0 0 3px rgba(249, 115, 184, 0.25);
+}
+
+/* Error */
+
+.error {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: #b91c1c;
+}
+
+/* Main button */
+
+.main-button-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
 .primary-button {
-  padding: 1rem 2.6rem;
-  font-size: 1.05rem;
+  padding: 0.9rem 2.6rem;
+  font-size: 1.02rem;
   font-weight: 600;
   border-radius: 999px;
   border: none;
@@ -52,4 +119,92 @@ body {
   box-shadow:
     0 4px 16px rgba(249, 115, 129, 0.3),
     0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Results */
+
+.results-container {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.results-placeholder {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem;
+}
+
+.combo-card {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  font-size: 0.9rem;
+  text-align: center;
+  color: #111827;
+}
+
+/* Footer */
+
+.footer {
+  position: fixed;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* clear icon button */
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.45);
+  font-size: 1.1rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.6);
+}
+
+/* GitHub button */
+
+.github-button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  color: #111827;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 3px 10px rgba(148, 163, 184, 0.3);
+  transition: background 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.github-button:hover {
+  background: #111827;
+  color: #f9fafb;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
 }
