@@ -1,31 +1,6 @@
 import { useState } from "react";
 import "./App.css";
 
-function generateCombos(digits, k, target) {
-  const res = [];
-
-  function dfs(start, leftK, leftSum, curr) {
-    if (leftK === 0) {
-      if (leftSum === 0) {
-        res.push([...curr]);
-      }
-      return;
-    }
-    if (start >= digits.length) return;
-
-    for (let i = start; i < digits.length; i++) {
-      const d = digits[i];
-      if (d > leftSum) continue; // small pruning
-      curr.push(d);
-      dfs(i + 1, leftK - 1, leftSum - d, curr);
-      curr.pop();
-    }
-  }
-
-  dfs(0, k, target, []);
-  return res;
-}
-
 function App() {
   const [target, setTarget] = useState("");
   const [count, setCount] = useState("");
@@ -33,48 +8,57 @@ function App() {
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");
 
-  const handleGenerate = () => {
-    setError("");
-    setResults([]);
+  const handleGenerate = async () => {
+  setError("");
+  setResults([]);
 
-    const t = Number(target);
-    const k = Number(count);
+  const t = Number(target);
+  const k = Number(count);
 
-    if (!Number.isInteger(t) || t <= 0) {
-      setError("Please enter a positive target sum.");
+  if (!Number.isInteger(t) || t <= 0) {
+    setError("Please enter a positive target sum.");
+    return;
+  }
+  if (!Number.isInteger(k) || k <= 0 || k > 9) {
+    setError("Number of cells must be between 1 and 9.");
+    return;
+  }
+
+  // parse forbidden text into array of digits
+  const forbiddenArr = forbidden
+    .split(/[,\s]+/)
+    .filter(Boolean)
+    .map((s) => Number(s))
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 9);
+
+  try {
+    const res = await fetch("http://localhost:4000/api/combos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        target: t,
+        count: k,
+        forbidden: forbiddenArr,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setError(data?.error?.message || "Server error");
       return;
     }
-    if (!Number.isInteger(k) || k <= 0 || k > 9) {
-      setError("Number of cells must be between 1 and 9.");
-      return;
-    }
 
-    // base digits 1..9
-    let digits = [];
-    for (let d = 1; d <= 9; d++) digits.push(d);
-
-    // parse forbidden: "1, 4 7" → [1,4,7]
-    const forbiddenSet = new Set(
-      forbidden
-        .split(/[,\s]+/)
-        .filter(Boolean)
-        .map((s) => Number(s))
-        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 9)
-    );
-
-    digits = digits.filter((d) => !forbiddenSet.has(d));
-
-    if (digits.length < k) {
-      setError("Not enough allowed digits to fill all cells.");
-      return;
-    }
-
-    const combos = generateCombos(digits, k, t);
-    setResults(combos);
-    if (combos.length === 0) {
+    setResults(data.combos || []);
+    if ((data.combos || []).length === 0) {
       setError("No combinations found for this configuration.");
     }
-  };
+  } catch (err) {
+    console.error(err);
+    setError("Could not reach server. Is it running?");
+  }
+};
+
 
   const handleClear = () => {
     setTarget("");
@@ -117,7 +101,7 @@ function App() {
               onChange={(e) => setForbidden(e.target.value)}
               placeholder="e.g. 1, 5, 9"
             />
-          </div>
+          </div>  
         </div>
 
     
@@ -142,7 +126,7 @@ function App() {
               {results.map((combo, idx) => (
                 <div key={idx} className="combo-card">
                   <span className="combo-digits">
-                    {combo.join(" + ")} = {target}
+                    {combo.join(" + ")} = {combo.reduce((acc, n) => acc + n, 0)} {/* compute sum of digits for display */}
                   </span>
                 </div>
               ))}
